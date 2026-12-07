@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/FlagShip.Api.Tests/FlagShip.Api.Tests.csproj" />
+  </Folder>
+  <Project Path="FlagShip.Api.csproj" />
+</Solution>

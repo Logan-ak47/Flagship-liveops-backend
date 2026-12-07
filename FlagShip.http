@@ -1,0 +1,42 @@
+@host = http://localhost:8080
+@token = paste-access-token
+@refresh = paste-refresh-token
+
+### Register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{"email":"player@example.com","password":"Password123","displayName":"Player One"}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"email":"player@example.com","password":"Password123"}
+
+### Rotate refresh token
+POST {{host}}/api/auth/refresh
+Content-Type: application/json
+
+{"refreshToken":"{{refresh}}"}
+
+### Submit idempotent score
+POST {{host}}/api/scores
+Authorization: Bearer {{token}}
+Idempotency-Key: demo-score-001
+Content-Type: application/json
+
+{"score":12345,"mode":"classic"}
+
+### Leaderboard
+GET {{host}}/api/leaderboards/classic/daily?take=20
+
+### Spend currency and grant item
+POST {{host}}/api/inventory/spend
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"itemKey":"sword","quantity":1,"cost":100,"expectedVersion":1,"strategy":"optimistic"}
+
+### Remote config (use an Admin JWT to publish)
+GET {{host}}/api/config/gameplay

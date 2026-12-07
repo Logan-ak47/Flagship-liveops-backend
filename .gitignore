@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+.env
+TestResults/
+coverage/
+appsettings.Local.json
